@@ -117,7 +117,7 @@ Import the wrapper as `_` (required by Babel's extractor) in any module with use
 
 This project uses [uv](https://docs.astral.sh/uv/) for dependency management and
 [hatchling](https://hatch.pypa.io/) + [`uv-dynamic-versioning`](https://github.com/ninoseki/uv-dynamic-versioning)
-for packaging. The version is derived from git tags (`vX.Y.Z`), falling back to
+for packaging. The version is derived from git tags (`vYYYY.M.D.N`), falling back to
 `0.0.1` when no tag is present — never hard-code a version.
 
 ```bash
@@ -129,8 +129,7 @@ uv run pre-commit install
 ```
 
 Run any command inside the environment with `uv run ...` (e.g. `uv run make test`).
-Cut a release by pushing a tag: `git tag v0.1.0 && git push --tags`, then publish a
-GitHub release — the `release` workflow builds and uploads to PyPI.
+Cut a release with `make release` (see [Releasing](#releasing)).
 
 ### Common commands
 
@@ -146,6 +145,20 @@ GitHub release — the `release` workflow builds and uploads to PyPI.
 | `make clean` | Remove build artefacts and caches |
 
 ---
+
+## Releasing
+
+Releases use calendar versions, like tc-os: tag `vYYYY.M.D.N` (UTC date, no
+zero padding; `N` starts at 1 each day), so the package version is the tag
+without the `v`, e.g. `2026.12.4.1`. Merging to `main` does not release.
+
+```bash
+make release ARGS=--dry-run   # print the next tag
+make release                  # signed tag on origin/main, push, GitHub release
+```
+
+Publishing the GitHub release builds the package and uploads it to PyPI. The
+workflow rejects tags that are not `vYYYY.M.D.N`.
 
 ## License
 
