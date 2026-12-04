@@ -1,9 +1,15 @@
-# my-plugin
+# horus-jupyter
 
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A template for building plugins for [horus-runtime](https://github.com/temple-compute/horus-runtime).
+Run Jupyter notebooks as Horus tasks: a plugin for [horus-runtime](https://github.com/temple-compute/horus-runtime).
+
+WIP
+
+```bash
+pip install horus-jupyter   # or: uv add horus-jupyter
+```
 
 ---
 
@@ -11,10 +17,10 @@ A template for building plugins for [horus-runtime](https://github.com/temple-co
 
 **horus-runtime** loads plugins through Python [entry points](https://packaging.python.org/en/latest/specifications/entry-points/). Any package that declares an entry point under one of the `horus.*` groups is automatically discovered and registered when `HorusContext.boot()` is called.
 
-This repository is a batteries-included starting point. It ships with:
+This repository starts from the Horus plugin template. It ships with:
 
 - A concrete `CustomTask` that extends `BaseTask`.
-- A plugin-scoped i18n module (`my_plugin.i18n`) so your strings can be translated independently of the runtime.
+- A plugin-scoped i18n module (`horus_jupyter.i18n`) so your strings can be translated independently of the runtime.
 - A `pytest` test skeleton with a shared `HorusContext` fixture.
 - A `Makefile` with the same targets used by the runtime itself (lint, type-check, format, i18n, …).
 - Pre-commit hooks for ruff, mypy, and Babel completeness checks.
@@ -25,7 +31,7 @@ This repository is a batteries-included starting point. It ships with:
 
 ```
 src/
-└── my_plugin/
+└── horus_jupyter/
     ├── __init__.py
     ├── i18n.py                  # plugin-scoped gettext wrapper
     ├── locale/
@@ -97,7 +103,7 @@ Each plugin maintains its **own** gettext domain and locale directory, independe
 
 ### How it works
 
-`src/my_plugin/i18n.py` wraps Python's `gettext` module, looking for compiled `.mo` files in `src/my_plugin/locale/<lang>/LC_MESSAGES/my_plugin.mo`. If no catalog exists for the detected locale, it falls back to returning the original string unchanged.
+`src/horus_jupyter/i18n.py` wraps Python's `gettext` module, looking for compiled `.mo` files in `src/horus_jupyter/locale/<lang>/LC_MESSAGES/horus_jupyter.mo`. If no catalog exists for the detected locale, it falls back to returning the original string unchanged.
 
 Import the wrapper as `_` (required by Babel's extractor) in any module with user-visible strings. Use `make babel-extract` → edit `.po` → `make babel-check` to update translations. The pre-commit hook prevents committing incomplete catalogs.
 

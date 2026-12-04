@@ -1,7 +1,7 @@
-# Copyright (C) 2026 YOUR_ORGANIZATION_NAME
+# Copyright (C) 2026 Temple Compute
 # Licensed under the MIT License. See LICENSE for details.
 """
-Example custom task for my_plugin.
+Example custom task for horus_jupyter.
 
 This module is referenced by the ``horus.task`` entry point declared in
 ``pyproject.toml``. Importing it is enough for the class to self-register
@@ -11,7 +11,7 @@ To add a new task entry point, declare it in ``pyproject.toml`` and create the
 corresponding module here:
 
     [project.entry-points."horus.task"]
-    my_custom_task = "my_plugin.task.custom_task"
+    my_custom_task = "horus_jupyter.task.custom_task"
 """
 
 from typing import ClassVar
@@ -20,7 +20,7 @@ from horus_runtime.context import HorusContext
 from horus_runtime.core.task.base import BaseTask
 from horus_runtime.core.task.exceptions import TaskExecutionError
 
-from my_plugin.i18n import tr as _
+from horus_jupyter.i18n import tr as _
 
 
 class CustomTask(BaseTask):
