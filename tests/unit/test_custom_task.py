@@ -1,4 +1,4 @@
-# Copyright (C) 2026 YOUR_ORGANIZATION_NAME
+# Copyright (C) 2026 Temple Compute
 # Licensed under the MIT License. See LICENSE for details.
 """
 Unit tests for CustomTask.
@@ -12,7 +12,7 @@ from horus_runtime.context import HorusContext
 from horus_runtime.core.task.base import BaseTask
 from horus_runtime.core.task.exceptions import TaskExecutionError
 
-from my_plugin.task.custom_task import CustomTask
+from horus_jupyter.task.custom_task import CustomTask
 
 
 @pytest.mark.unit
